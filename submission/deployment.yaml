@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metaData:
+  name: api-gateway-dep
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api-gateway
+      type: backend
+  template:
+    metaData:
+      labels:
+        app: api-gateway
+        type: backend
+    spec:
+      containers:
+      - name: api-gateway
+        image: tosfabre/api-gateway:submission
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        env:
+        - name: "LOGIC_API_URL"
+          value: "http://logic-api:5000"
+        - name: "FEEDBACK_API_URL"
+          value: "http://feedback-api:5001"
+        ports:
+          - containerPort: 8080
+            protocol: TCP
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metaData:
+  name: feedback-api-dep
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      type: backend
+      app: feedback-api
+  template:
+    metaData:
+      labels:
+        app: feedback-api
+    spec:
+      containers:
+      - name: feedback-api
+        image: tosfabre/feedback-api:submission
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5001
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        env:
+          - name: "DATABASE_DIR"
+            value: "/usr/db"
+        ports:
+          - containerPort: 5001
+            protocol: TCP
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metaData:
+  name: logic-api-dep
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      type: backend
+      app: logic-api
+  template:
+    metaData:
+      name: logic-api
+      labels:
+        app: logic-api
+    spec:
+      containers:
+      - name: logic-api
+        image: tosfabre/logic-api:submission
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        ports:
+          - containerPort: 5000
+            protocol: TCP
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metaData:
+  name: frontend-dep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      type: frontend
+      app: frontend
+  template:
+    metaData:
+      name: frontend
+      labels:
+        type:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: tosfabre/frontend:submission
+        ports:
+          - containerPort: 80
+            protocol: TCP
