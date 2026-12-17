@@ -1,34 +1,3 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: argocd-cmd-params-cm
-  namespace: argocd
-  labels:
-    app.kubernetes.io/name: argocd-cmd-params-cm
-    app.kubernetes.io/part-of: argocd
-data:
-  server.insecure: "true"
-  server.basehref: /admin/argocd
-  server.rootpath: /admin/argocd
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: admin-argocd
-  namespace: argocd
-spec:
-  ingressClassName: nginx
-  rules:
-    - http:
-        paths:
-          - path: /admin/argocd
-            pathType: Prefix
-            backend:
-              service:
-                name: argocd-server
-                port:
-                  number: 80
----
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -40,6 +9,8 @@ spec:
     repoURL: https://github.com/Davidas202/TP2-GLO-7008.git
     targetRevision: main
     path: submission
+    directory:
+      exclude: argocd.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: default
