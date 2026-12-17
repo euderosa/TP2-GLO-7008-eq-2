@@ -1,6 +1,6 @@
 apiVersion: apps/v1
 kind: Deployment
-metaData:
+metadata:
   name: api-gateway-dep
 spec:
   replicas: 2
@@ -9,14 +9,14 @@ spec:
       app: api-gateway
       type: backend
   template:
-    metaData:
+    metadata:
       labels:
         app: api-gateway
         type: backend
     spec:
       containers:
       - name: api-gateway
-        image: tosfabre/api-gateway:submission
+        image: davidace202/api-gateway:submission
         livenessProbe:
           httpGet:
             path: /health
@@ -27,7 +27,7 @@ spec:
         - name: "LOGIC_API_URL"
           value: "http://logic-api:5000"
         - name: "FEEDBACK_API_URL"
-          value: "http://feedback-api:5001"
+          value: "http://feedback-api:9000"
         ports:
           - containerPort: 8080
             protocol: TCP
@@ -35,7 +35,7 @@ spec:
 ---
 apiVersion: apps/v1
 kind: Deployment
-metaData:
+metadata:
   name: feedback-api-dep
 spec:
   replicas: 2
@@ -44,30 +44,38 @@ spec:
       type: backend
       app: feedback-api
   template:
-    metaData:
+    metadata:
       labels:
         app: feedback-api
+        type: backend
     spec:
       containers:
       - name: feedback-api
-        image: tosfabre/feedback-api:submission
+        image: davidace202/feedback-api:submission
         livenessProbe:
           httpGet:
             path: /health
-            port: 5001
+            port: 80
           initialDelaySeconds: 10
           periodSeconds: 5
         env:
           - name: "DATABASE_DIR"
             value: "/usr/db"
         ports:
-          - containerPort: 5001
+          - containerPort: 80
             protocol: TCP
+        volumeMounts:
+          - name: db
+            mountPath: /usr/db
+      volumes:
+        - name: db
+          persistentVolumeClaim:
+            claimName: feedback-db
 
 ---
 apiVersion: apps/v1
 kind: Deployment
-metaData:
+metadata:
   name: logic-api-dep
 spec:
   replicas: 2
@@ -76,14 +84,15 @@ spec:
       type: backend
       app: logic-api
   template:
-    metaData:
+    metadata:
       name: logic-api
       labels:
         app: logic-api
+        type: backend
     spec:
       containers:
       - name: logic-api
-        image: tosfabre/logic-api:submission
+        image: davidace202/logic-api:submission
         livenessProbe:
           httpGet:
             path: /health
@@ -97,7 +106,7 @@ spec:
 ---
 apiVersion: apps/v1
 kind: Deployment
-metaData:
+metadata:
   name: frontend-dep
 spec:
   replicas: 1
@@ -106,15 +115,15 @@ spec:
       type: frontend
       app: frontend
   template:
-    metaData:
+    metadata:
       name: frontend
       labels:
-        type:
+        type: frontend
         app: frontend
     spec:
       containers:
       - name: frontend
-        image: tosfabre/frontend:submission
+        image: davidace202/frontend:submission
         ports:
           - containerPort: 80
             protocol: TCP

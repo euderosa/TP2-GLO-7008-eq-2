@@ -1,17 +1,25 @@
 # Description de la remise
 
-### Nom complet: XXXXX
-### NIP: 111 111 111
+### Nom complet: David Dionne-Pelletier
+### NIP: 536 889 179
 ### Liste des codes et descriptions des fonctionnalités sélectionnées:
-Exemple:
-- (FA2) Intégration du Service Mesh Consul-Connect ==> 5%
-- (FA21) Intégration de la fonctionnalité de Service Discovery de Consul-Connect ==> 5%
-- (FA22) Observabilité des services et de leurs états (healthcheck) au travers du UI de Consul ==> 5%
-- (FA23) Définition d'Intentions limitant la communication entre les services au strict nécessaire ==> 10%
-- (FA24) Configuration de Canary Deployment et/ou Blue-green/A-B Deployment ==> 10%
+- (FA32) Prometheus ==> 5%
+- (FA34) Grafana ==> 10%
+- (FA41) ArgoCD ==> 15%
 
 ### Directives nécessaires à la correction
-XXXXX
+1. `kind create cluster --config cluster.yaml`
+2. Installer le contrôleur ingress-nginx (manifest pour Kind).
+3. `kubectl apply -f ./submission`
+4. L'application répond sur http://localhost, :81 ou :82 selon le nœud où
+   tourne le contrôleur ingress-nginx (voir cluster.yaml).
+   - Frontend : `/`
+   - API (api-gateway) : `/api/...` (ex. `/api/health`)
+   - Admin (feedback-api) : `/admin/feedback`
 
 ### Commentaires généraux:
-XXXXX
+- Images publiques sur DockerHub : `davidace202/<service>:submission`.
+- L'image logic-api a été reconstruite avec `Werkzeug==2.0.3` et `nltk==3.8.1` :
+  le Dockerfile d'origine ne démarre plus (ImportError `url_quote` avec Werkzeug 3).
+- feedback-api écoute sur le port 80 dans le conteneur. Sa base SQLite est
+  persistée dans un PVC monté sur `/usr/db`.
