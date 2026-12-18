@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/euderosa/TP2-GLO-7008-eq-2.git
-    targetRevision: david
+    targetRevision: main
     path: submission
     directory:
       exclude: argocd.yaml

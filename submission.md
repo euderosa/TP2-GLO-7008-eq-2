@@ -25,7 +25,7 @@
 6. Prometheus : `kubectl -n monitoring port-forward svc/prometheus 9090:9090`, puis http://localhost:9090/targets
 7. ArgoCD : `kubectl -n argocd port-forward svc/argocd-server 8443:443`, puis https://localhost:8443
    (utilisateur admin, mot de passe dans le secret `argocd-initial-admin-secret`).
-   L'Application `sentence-analyzer` synchronise `submission/` depuis https://github.com/euderosa/TP2-GLO-7008-eq-2 (branche david).
+   L'Application `sentence-analyzer` synchronise `submission/` depuis https://github.com/euderosa/TP2-GLO-7008-eq-2 (branche main).
 8. Si `/admin/grafana` affiche le frontend dans le navigateur, c'est le service worker du
    frontend : faire Ctrl+Shift+R ou utiliser une fenêtre privée.
 
