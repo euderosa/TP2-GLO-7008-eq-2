@@ -1,7 +1,7 @@
 # Description de la remise
 
-### Nom complet: David Dionne-Pelletier
-### NIP: 536 889 179
+### Nom complet: David Dionne-Pelletier et Adote Fabrice Tossou
+### NIP: 536 889 179 et 536 957 629
 ### Liste des codes et descriptions des fonctionnalités sélectionnées:
 - (FA32) Monitoring des ressources (CPU, mémoire) avec Prometheus (cAdvisor) ==> 5%
 - (FA34) Visualisation avec Grafana : source Prometheus et tableau de bord provisionnés automatiquement ==> 10%
