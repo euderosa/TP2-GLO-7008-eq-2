@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
-metaData:
-  name: api-gateway-svc
+metadata:
+  name: api-gateway
 spec:
   selector:
     app: api-gateway
@@ -14,8 +14,8 @@ spec:
 ---
 apiVersion: v1
 kind: Service
-metaData:
-  name: feedback-api-svc
+metadata:
+  name: feedback-api
 spec:
   selector:
     app: feedback-api
@@ -28,8 +28,8 @@ spec:
 ---
 apiVersion: v1
 kind: Service
-metaData:
-  name: logic-api-svc
+metadata:
+  name: logic-api
 spec:
   selector:
     app: logic-api
@@ -42,7 +42,7 @@ spec:
 ---
 apiVersion: v1
 kind: Service
-metaData:
+metadata:
   name: frontend-svc
 spec:
   selector:

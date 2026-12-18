@@ -1,4 +1,36 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
-metaData:
-  name: 
+metadata:
+  name: ingress-path
+  annotations:
+    kubernetes.io/ingress.class: "ngnix"
+    ngnix.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - http:
+    paths:
+    - pathType: Exact
+      path: /
+      backend:
+        service:
+          name: frontend-svc
+          port:
+            number: 80
+  - http:
+    paths:
+    - pathType: Exact
+      path: /api/*
+      backend:
+        service:
+          name: api-gateway-svc
+          port:
+            number: 8080
+  - http:
+    paths:
+    - pathType: Exact
+      path: /admin/*
+      backend:
+        service:
+          name: feedback-api-svc
+          port:
+            number: 9000

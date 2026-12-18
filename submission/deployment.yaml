@@ -1,6 +1,6 @@
 apiVersion: apps/v1
 kind: Deployment
-metaData:
+metadata:
   name: api-gateway-dep
 spec:
   replicas: 2
@@ -15,27 +15,27 @@ spec:
         type: backend
     spec:
       containers:
-      - name: api-gateway
-        image: tosfabre/api-gateway:submission
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 8080
-          initialDelaySeconds: 10
-          periodSeconds: 5
-        env:
-        - name: "LOGIC_API_URL"
-          value: "http://logic-api:5000"
-        - name: "FEEDBACK_API_URL"
-          value: "http://feedback-api:5001"
-        ports:
-          - containerPort: 8080
-            protocol: TCP
+        - name: api-gateway
+          image: tosfabre/api-gateway:submission
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          env:
+          - name: "LOGIC_API_URL"
+            value: "http://logic-api:5000"
+          - name: "FEEDBACK_API_URL"
+            value: "http://feedback-api:5001"
+          ports:
+            - containerPort: 8080
+              protocol: TCP
 
 ---
 apiVersion: apps/v1
 kind: Deployment
-metaData:
+metadata:
   name: feedback-api-dep
 spec:
   replicas: 2
@@ -49,25 +49,32 @@ spec:
         app: feedback-api
     spec:
       containers:
-      - name: feedback-api
-        image: tosfabre/feedback-api:submission
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 5001
-          initialDelaySeconds: 10
-          periodSeconds: 5
-        env:
-          - name: "DATABASE_DIR"
-            value: "/usr/db"
-        ports:
-          - containerPort: 5001
-            protocol: TCP
+        - name: feedback-api
+          image: tosfabre/feedback-api:submission
+          volumeMounts:
+            - mountPath: /usr/db
+              name: feedback-api-volume
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          env:
+            - name: "DATABASE_DIR"
+              value: "/usr/db"
+          ports:
+            - containerPort: 5001
+              protocol: TCP
+      volumes:
+        - name: feedback-api-volume
+          hostPath:
+            path: /feedback-api/Database
 
 ---
 apiVersion: apps/v1
 kind: Deployment
-metaData:
+metadata:
   name: logic-api-dep
 spec:
   replicas: 2
@@ -82,22 +89,22 @@ spec:
         app: logic-api
     spec:
       containers:
-      - name: logic-api
-        image: tosfabre/logic-api:submission
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 5000
-          initialDelaySeconds: 10
-          periodSeconds: 5
-        ports:
-          - containerPort: 5000
-            protocol: TCP
+        - name: logic-api
+          image: tosfabre/logic-api:submission
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          ports:
+            - containerPort: 5000
+              protocol: TCP
 
 ---
 apiVersion: apps/v1
 kind: Deployment
-metaData:
+metadata:
   name: frontend-dep
 spec:
   replicas: 1
@@ -106,15 +113,15 @@ spec:
       type: frontend
       app: frontend
   template:
-    metaData:
+    metadata:
       name: frontend
       labels:
         type:
         app: frontend
     spec:
       containers:
-      - name: frontend
-        image: tosfabre/frontend:submission
-        ports:
-          - containerPort: 80
-            protocol: TCP
+        - name: frontend
+          image: tosfabre/frontend:submission
+          ports:
+            - containerPort: 80
+              protocol: TCP
