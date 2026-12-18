@@ -32,7 +32,6 @@ spec:
         ports:
           - containerPort: 8080
             protocol: TCP
-
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -73,7 +72,6 @@ spec:
         - name: db
           persistentVolumeClaim:
             claimName: feedback-db
-
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -105,7 +103,6 @@ spec:
         ports:
           - containerPort: 5000
             protocol: TCP
-
 ---
 apiVersion: apps/v1
 kind: Deployment
