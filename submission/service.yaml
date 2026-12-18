@@ -28,6 +28,8 @@ apiVersion: v1
 kind: Service
 metadata:
   name: logic-api
+metadata:
+  name: logic-api
 spec:
   selector:
     app: logic-api

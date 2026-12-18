@@ -1,6 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+metadata:
   name: api-gateway-dep
 spec:
   replicas: 2
@@ -35,6 +36,7 @@ spec:
 ---
 apiVersion: apps/v1
 kind: Deployment
+metadata:
 metadata:
   name: feedback-api-dep
 spec:
@@ -76,6 +78,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+metadata:
   name: logic-api-dep
 spec:
   replicas: 2
@@ -107,6 +110,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+metadata:
   name: frontend-dep
 spec:
   replicas: 1
@@ -115,6 +119,7 @@ spec:
       type: frontend
       app: frontend
   template:
+    metadata:
     metadata:
       name: frontend
       labels:
