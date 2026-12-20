@@ -9,15 +9,16 @@
 
 ### Directives nécessaires à la correction
 1. `kind create cluster --config cluster.yaml`
-2. Installer le contrôleur ingress-nginx :
+2. Installer le contrôleur ingress-nginx sur le control-plane :
+   kubectl label node kind-control-plane ingress-ready=true
    kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/kind/deploy.yaml
+   kubectl wait -n ingress-nginx --for=condition=ready pod -l app.kubernetes.io/component=controller --timeout=180s
 3. Installer ArgoCD (requis pour FA41, avant l'étape 4) :
    kubectl create namespace argocd
    kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
    kubectl wait --for condition=established crd/applications.argoproj.io --timeout=120s
 4. `kubectl apply -f ./submission`
-5. L'application répond sur http://localhost, :81 ou :82 selon le nœud où
-   tourne le contrôleur ingress-nginx (voir cluster.yaml).
+5. L'application répond sur http://localhost :
    - Frontend : `/`
    - API (api-gateway) : `/api/...`
    - Admin (feedback-api) : `/admin/feedback`
